@@ -3,7 +3,7 @@ import { JSONSchema4 } from "json-schema";
 import { ParserOptions as $RefOptions } from "@apidevtools/json-schema-ref-parser";
 import { cloneDeep, endsWith, merge } from "lodash";
 import { dirname } from "node:path";
-import { Options as PrettierOptions } from "prettier";
+import { Options as PrettierOptions } from "../not-prettier.ts";
 import { format } from "./formatter.ts";
 import { generate } from "./generator.ts";
 import { normalize } from "./normalizer.ts";
@@ -23,7 +23,7 @@ import { link } from "./linker.ts";
 import { validateOptions } from "./optionValidator.ts";
 import { JSONSchema as LinkedJSONSchema } from "./types/JSONSchema.ts";
 
-export {
+export type {
   CustomTypeJSONSchema,
   EnumJSONSchema,
   JSONSchema,

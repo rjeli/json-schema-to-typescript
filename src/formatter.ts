@@ -1,4 +1,4 @@
-import { format as prettify } from "prettier";
+import { format as prettify } from "../not-prettier.ts";
 import { Options } from "./index.ts";
 
 export async function format(code: string, options: Options): Promise<string> {

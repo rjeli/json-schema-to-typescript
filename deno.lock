@@ -12,6 +12,7 @@
     "jsr:@ts-morph/ts-morph@*": "26.0.0",
     "npm:@apidevtools/json-schema-ref-parser@^14.2.0": "14.2.0_@types+json-schema@7.0.15",
     "npm:@types/json-schema@^7.0.15": "7.0.15",
+    "npm:js-yaml@^4.1.0": "4.1.0",
     "npm:lodash@^4.17.21": "4.17.21"
   },
   "jsr": {
@@ -85,6 +86,7 @@
       "jsr:@std/assert@^1.0.14",
       "npm:@apidevtools/json-schema-ref-parser@^14.2.0",
       "npm:@types/json-schema@^7.0.15",
+      "npm:js-yaml@^4.1.0",
       "npm:lodash@^4.17.21"
     ]
   }
