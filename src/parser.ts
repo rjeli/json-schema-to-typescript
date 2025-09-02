@@ -1,12 +1,5 @@
-import { JSONSchema4Type, JSONSchema4TypeName } from "npm:@types/json-schema";
-import {
-  findKey,
-  includes,
-  isPlainObject,
-  map,
-  memoize,
-  omit,
-} from "npm:lodash";
+import { JSONSchema4Type, JSONSchema4TypeName } from "json-schema";
+import { findKey, includes, isPlainObject, map, memoize, omit } from "lodash";
 import { format } from "node:util";
 import { Options } from "./index.ts";
 import { applySchemaTyping } from "./applySchemaTyping.ts";

@@ -1,6 +1,6 @@
 import { JSONSchema, LinkedJSONSchema, Parent } from "./types/JSONSchema.ts";
-import { isPlainObject } from "npm:lodash";
-import { JSONSchema4Type } from "npm:@types/json-schema";
+import { isPlainObject } from "lodash";
+import { JSONSchema4Type } from "json-schema";
 
 /**
  * Traverses over the schema, giving each node a reference to its

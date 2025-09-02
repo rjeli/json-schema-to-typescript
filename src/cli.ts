@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import minimist from "npm:minimist";
+import minimist from "minimist";
 import {
   existsSync,
   lstatSync,
@@ -9,7 +9,7 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { glob, isDynamicPattern } from "npm:tinyglobby";
+import { glob, isDynamicPattern } from "tinyglobby";
 import { dirname, join, resolve } from "node:path";
 import { compile, DEFAULT_OPTIONS, Options } from "./index.ts";
 import {

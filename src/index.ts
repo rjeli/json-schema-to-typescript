@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
-import { JSONSchema4 } from "npm:@types/json-schema";
-import { ParserOptions as $RefOptions } from "npm:@apidevtools/json-schema-ref-parser";
-import { cloneDeep, endsWith, merge } from "npm:lodash";
+import { JSONSchema4 } from "json-schema";
+import { ParserOptions as $RefOptions } from "@apidevtools/json-schema-ref-parser";
+import { cloneDeep, endsWith, merge } from "lodash";
 import { dirname } from "node:path";
-import { Options as PrettierOptions } from "npm:prettier";
+import { Options as PrettierOptions } from "prettier";
 import { format } from "./formatter.ts";
 import { generate } from "./generator.ts";
 import { normalize } from "./normalizer.ts";

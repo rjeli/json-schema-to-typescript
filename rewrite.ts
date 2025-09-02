@@ -60,9 +60,6 @@ for (const src of srcs) {
 console.log({ num });
 
 function transformSpec(spec: string): string {
-  if (spec === "json-schema") {
-    return "npm:@types/" + spec;
-  }
   if (spec === "." || spec === "./") {
     return "./index.ts";
   }
@@ -71,13 +68,17 @@ function transformSpec(spec: string): string {
       return spec + ".ts";
     }
   } else {
-    if (!(spec.startsWith("node:") || spec.startsWith("npm:"))) {
-      if (NODE_BUILTINS.has(spec)) {
-        return "node:" + spec;
-      } else {
-        return "npm:" + spec;
-      }
+    if (NODE_BUILTINS.has(spec)) {
+      return "node:" + spec;
     }
+
+    // if (!(spec.startsWith("node:") || spec.startsWith("npm:"))) {
+    //   if (NODE_BUILTINS.has(spec)) {
+    //     return "node:" + spec;
+    //   } else {
+    //     return "npm:" + spec;
+    //   }
+    // }
   }
   return spec;
 }

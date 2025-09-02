@@ -1,7 +1,7 @@
 import {
   $RefParser,
   ParserOptions as $RefOptions,
-} from "npm:@apidevtools/json-schema-ref-parser";
+} from "@apidevtools/json-schema-ref-parser";
 import { JSONSchema } from "./types/JSONSchema.ts";
 import { log } from "./utils.ts";
 

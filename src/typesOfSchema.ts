@@ -1,4 +1,4 @@
-import { isPlainObject } from "npm:lodash";
+import { isPlainObject } from "lodash";
 import { isCompound, JSONSchema, SchemaType } from "./types/JSONSchema.ts";
 
 /**

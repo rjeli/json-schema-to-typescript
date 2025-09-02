@@ -1,4 +1,4 @@
-import { memoize, omit } from "npm:lodash";
+import { memoize, omit } from "lodash";
 import { DEFAULT_OPTIONS, Options } from "./index.ts";
 import {
   AST,

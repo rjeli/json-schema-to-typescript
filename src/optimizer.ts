@@ -1,4 +1,4 @@
-import { uniqBy } from "npm:lodash";
+import { uniqBy } from "lodash";
 import { Options } from "./index.ts";
 import { generateType } from "./generator.ts";
 import { AST, T_ANY, T_UNKNOWN } from "./types/AST.ts";
