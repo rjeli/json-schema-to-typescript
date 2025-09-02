@@ -1,19 +1,22 @@
-import { JSONSchema, Parent, LinkedJSONSchema } from './types/JSONSchema.ts';
-import { isPlainObject } from 'npm:lodash';
-import { JSONSchema4Type } from 'npm:json-schema';
+import { JSONSchema, LinkedJSONSchema, Parent } from "./types/JSONSchema.ts";
+import { isPlainObject } from "npm:lodash";
+import { JSONSchema4Type } from "npm:json-schema";
 
 /**
  * Traverses over the schema, giving each node a reference to its
  * parent node. We need this for downstream operations.
  */
-export function link(schema: JSONSchema4Type | JSONSchema, parent: JSONSchema4Type | null = null): LinkedJSONSchema {
+export function link(
+  schema: JSONSchema4Type | JSONSchema,
+  parent: JSONSchema4Type | null = null,
+): LinkedJSONSchema {
   if (!Array.isArray(schema) && !isPlainObject(schema)) {
-    return schema as LinkedJSONSchema
+    return schema as LinkedJSONSchema;
   }
 
   // Handle cycles
   if ((schema as JSONSchema).hasOwnProperty(Parent)) {
-    return schema as LinkedJSONSchema
+    return schema as LinkedJSONSchema;
   }
 
   // Add a reference to this schema's parent
@@ -21,17 +24,17 @@ export function link(schema: JSONSchema4Type | JSONSchema, parent: JSONSchema4Ty
     enumerable: false,
     value: parent,
     writable: false,
-  })
+  });
 
   // Arrays
   if (Array.isArray(schema)) {
-    schema.forEach(child => link(child, schema))
+    schema.forEach((child) => link(child, schema));
   }
 
   // Objects
   for (const key in schema as JSONSchema) {
-    link((schema as JSONSchema)[key], schema)
+    link((schema as JSONSchema)[key], schema);
   }
 
-  return schema as LinkedJSONSchema
+  return schema as LinkedJSONSchema;
 }

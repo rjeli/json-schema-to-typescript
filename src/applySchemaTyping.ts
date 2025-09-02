@@ -1,18 +1,18 @@
-import type { LinkedJSONSchema } from './types/JSONSchema.ts';
-import { Intersection, Parent, Types } from './types/JSONSchema.ts';
-import { typesOfSchema } from './typesOfSchema.ts';
+import type { LinkedJSONSchema } from "./types/JSONSchema.ts";
+import { Intersection, Parent, Types } from "./types/JSONSchema.ts";
+import { typesOfSchema } from "./typesOfSchema.ts";
 
 export function applySchemaTyping(schema: LinkedJSONSchema) {
-  const types = typesOfSchema(schema)
+  const types = typesOfSchema(schema);
 
   Object.defineProperty(schema, Types, {
     enumerable: false,
     value: types,
     writable: false,
-  })
+  });
 
   if (types.size === 1) {
-    return
+    return;
   }
 
   // Some schemas can be understood as multiple possible types (see related
@@ -26,7 +26,7 @@ export function applySchemaTyping(schema: LinkedJSONSchema) {
   // also hoiested to the new intersection schema.
   const intersection = {
     [Parent]: schema,
-    [Types]: new Set(['ALL_OF']),
+    [Types]: new Set(["ALL_OF"]),
     $id: schema.$id,
     description: schema.description,
     name: schema.name,
@@ -34,18 +34,18 @@ export function applySchemaTyping(schema: LinkedJSONSchema) {
     allOf: schema.allOf ?? [],
     required: [],
     additionalProperties: false,
-  }
+  };
 
-  types.delete('ALL_OF')
-  delete schema.allOf
-  delete schema.$id
-  delete schema.description
-  delete schema.name
-  delete schema.title
+  types.delete("ALL_OF");
+  delete schema.allOf;
+  delete schema.$id;
+  delete schema.description;
+  delete schema.name;
+  delete schema.title;
 
   Object.defineProperty(schema, Intersection, {
     enumerable: false,
     value: intersection,
     writable: false,
-  })
+  });
 }

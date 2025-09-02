@@ -1,90 +1,104 @@
-import { readFileSync } from 'node:fs';
-import { JSONSchema4 } from 'npm:json-schema';
-import { ParserOptions as $RefOptions } from 'npm:@apidevtools/json-schema-ref-parser';
-import { cloneDeep, endsWith, merge } from 'npm:lodash';
-import { dirname } from 'node:path';
-import { Options as PrettierOptions } from 'npm:prettier';
-import { format } from './formatter.ts';
-import { generate } from './generator.ts';
-import { normalize } from './normalizer.ts';
-import { optimize } from './optimizer.ts';
-import { parse } from './parser.ts';
-import { dereference } from './resolver.ts';
-import { error, stripExtension, Try, log, parseFileAsJSONSchema } from './utils.ts';
-import { validate } from './validator.ts';
-import { isDeepStrictEqual } from 'node:util';
-import { link } from './linker.ts';
-import { validateOptions } from './optionValidator.ts';
-import { JSONSchema as LinkedJSONSchema } from './types/JSONSchema.ts';
+import { readFileSync } from "node:fs";
+import { JSONSchema4 } from "npm:json-schema";
+import { ParserOptions as $RefOptions } from "npm:@apidevtools/json-schema-ref-parser";
+import { cloneDeep, endsWith, merge } from "npm:lodash";
+import { dirname } from "node:path";
+import { Options as PrettierOptions } from "npm:prettier";
+import { format } from "./formatter.ts";
+import { generate } from "./generator.ts";
+import { normalize } from "./normalizer.ts";
+import { optimize } from "./optimizer.ts";
+import { parse } from "./parser.ts";
+import { dereference } from "./resolver.ts";
+import {
+  error,
+  log,
+  parseFileAsJSONSchema,
+  stripExtension,
+  Try,
+} from "./utils.ts";
+import { validate } from "./validator.ts";
+import { isDeepStrictEqual } from "node:util";
+import { link } from "./linker.ts";
+import { validateOptions } from "./optionValidator.ts";
+import { JSONSchema as LinkedJSONSchema } from "./types/JSONSchema.ts";
 
-export { EnumJSONSchema, JSONSchema, NamedEnumJSONSchema, CustomTypeJSONSchema } from './types/JSONSchema.ts';
+export {
+  CustomTypeJSONSchema,
+  EnumJSONSchema,
+  JSONSchema,
+  NamedEnumJSONSchema,
+} from "./types/JSONSchema.ts";
 
 export interface Options {
   /**
    * [$RefParser](https://github.com/APIDevTools/json-schema-ref-parser) Options, used when resolving `$ref`s
    */
-  $refOptions: $RefOptions
+  $refOptions: $RefOptions;
   /**
    * Default value for additionalProperties, when it is not explicitly set.
    */
-  additionalProperties: boolean
+  additionalProperties: boolean;
   /**
    * Disclaimer comment prepended to the top of each generated file.
    */
-  bannerComment: string
+  bannerComment: string;
   /**
    * Custom function to provide a type name for a given schema
    */
-  customName?: (schema: LinkedJSONSchema, keyNameFromDefinition: string | undefined) => string | undefined
+  customName?: (
+    schema: LinkedJSONSchema,
+    keyNameFromDefinition: string | undefined,
+  ) => string | undefined;
   /**
    * Root directory for resolving [`$ref`](https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html)s.
    */
-  cwd: string
+  cwd: string;
   /**
    * Declare external schemas referenced via `$ref`?
    */
-  declareExternallyReferenced: boolean
+  declareExternallyReferenced: boolean;
   /**
    * Prepend enums with [`const`](https://www.typescriptlang.org/docs/handbook/enums.html#computed-and-constant-members)?
    */
-  enableConstEnums: boolean
+  enableConstEnums: boolean;
   /**
    * Create enums from JSON enums with eponymous keys
    */
-  inferStringEnumKeysFromValues: boolean
+  inferStringEnumKeysFromValues: boolean;
   /**
    * Format code? Set this to `false` to improve performance.
    */
-  format: boolean
+  format: boolean;
   /**
    * Ignore maxItems and minItems for `array` types, preventing tuples being generated.
    */
-  ignoreMinAndMaxItems: boolean
+  ignoreMinAndMaxItems: boolean;
   /**
    * Maximum number of unioned tuples to emit when representing bounded-size array types,
    * before falling back to emitting unbounded arrays. Increase this to improve precision
    * of emitted types, decrease it to improve performance, or set it to `-1` to ignore
    * `minItems` and `maxItems`.
    */
-  maxItems: number
+  maxItems: number;
   /**
    * Append all index signatures with `| undefined` so that they are strictly typed.
    *
    * This is required to be compatible with `strictNullChecks`.
    */
-  strictIndexSignatures: boolean
+  strictIndexSignatures: boolean;
   /**
    * A [Prettier](https://prettier.io/docs/en/options.html) configuration.
    */
-  style: PrettierOptions
+  style: PrettierOptions;
   /**
    * Generate code for `definitions` that aren't referenced by the schema?
    */
-  unreachableDefinitions: boolean
+  unreachableDefinitions: boolean;
   /**
    * Generate unknown type instead of any
    */
-  unknownAny: boolean
+  unknownAny: boolean;
 }
 
 export const DEFAULT_OPTIONS: Options = {
@@ -110,85 +124,98 @@ export const DEFAULT_OPTIONS: Options = {
     semi: true,
     singleQuote: false,
     tabWidth: 2,
-    trailingComma: 'none',
+    trailingComma: "none",
     useTabs: false,
   },
   unreachableDefinitions: false,
   unknownAny: true,
-}
+};
 
-export function compileFromFile(filename: string, options: Partial<Options> = DEFAULT_OPTIONS): Promise<string> {
-  const schema = parseAsJSONSchema(filename)
-  return compile(schema, stripExtension(filename), {cwd: dirname(filename), ...options})
+export function compileFromFile(
+  filename: string,
+  options: Partial<Options> = DEFAULT_OPTIONS,
+): Promise<string> {
+  const schema = parseAsJSONSchema(filename);
+  return compile(schema, stripExtension(filename), {
+    cwd: dirname(filename),
+    ...options,
+  });
 }
 
 function parseAsJSONSchema(filename: string): JSONSchema4 {
   const contents = Try(
     () => readFileSync(filename),
     () => {
-      throw new ReferenceError(`Unable to read file "${filename}"`)
+      throw new ReferenceError(`Unable to read file "${filename}"`);
     },
-  )
-  return parseFileAsJSONSchema(filename, contents.toString())
+  );
+  return parseFileAsJSONSchema(filename, contents.toString());
 }
 
-export async function compile(schema: JSONSchema4, name: string, options: Partial<Options> = {}): Promise<string> {
-  validateOptions(options)
+export async function compile(
+  schema: JSONSchema4,
+  name: string,
+  options: Partial<Options> = {},
+): Promise<string> {
+  validateOptions(options);
 
-  const _options = merge({}, DEFAULT_OPTIONS, options)
+  const _options = merge({}, DEFAULT_OPTIONS, options);
 
-  const start = Date.now()
+  const start = Date.now();
   function time() {
-    return `(${Date.now() - start}ms)`
+    return `(${Date.now() - start}ms)`;
   }
 
   // normalize options
-  if (!endsWith(_options.cwd, '/')) {
-    _options.cwd += '/'
+  if (!endsWith(_options.cwd, "/")) {
+    _options.cwd += "/";
   }
 
   // Initial clone to avoid mutating the input
-  const _schema = cloneDeep(schema)
+  const _schema = cloneDeep(schema);
 
-  const {dereferencedPaths, dereferencedSchema} = await dereference(_schema, _options)
+  const { dereferencedPaths, dereferencedSchema } = await dereference(
+    _schema,
+    _options,
+  );
   if (process.env.VERBOSE) {
     if (isDeepStrictEqual(_schema, dereferencedSchema)) {
-      log('green', 'dereferencer', time(), '✅ No change')
+      log("green", "dereferencer", time(), "✅ No change");
     } else {
-      log('green', 'dereferencer', time(), '✅ Result:', dereferencedSchema)
+      log("green", "dereferencer", time(), "✅ Result:", dereferencedSchema);
     }
   }
 
-  const linked = link(dereferencedSchema)
+  const linked = link(dereferencedSchema);
   if (process.env.VERBOSE) {
-    log('green', 'linker', time(), '✅ No change')
+    log("green", "linker", time(), "✅ No change");
   }
 
-  const errors = validate(linked, name)
+  const errors = validate(linked, name);
   if (errors.length) {
-    errors.forEach(_ => error(_))
-    throw new ValidationError()
+    errors.forEach((_) => error(_));
+    throw new ValidationError();
   }
   if (process.env.VERBOSE) {
-    log('green', 'validator', time(), '✅ No change')
+    log("green", "validator", time(), "✅ No change");
   }
 
-  const normalized = normalize(linked, dereferencedPaths, name, _options)
-  log('yellow', 'normalizer', time(), '✅ Result:', normalized)
+  const normalized = normalize(linked, dereferencedPaths, name, _options);
+  log("yellow", "normalizer", time(), "✅ Result:", normalized);
 
-  const parsed = parse(normalized, _options)
-  log('blue', 'parser', time(), '✅ Result:', parsed)
+  const parsed = parse(normalized, _options);
+  log("blue", "parser", time(), "✅ Result:", parsed);
 
-  const optimized = optimize(parsed, _options)
-  log('cyan', 'optimizer', time(), '✅ Result:', optimized)
+  const optimized = optimize(parsed, _options);
+  log("cyan", "optimizer", time(), "✅ Result:", optimized);
 
-  const generated = generate(optimized, _options)
-  log('magenta', 'generator', time(), '✅ Result:', generated)
+  const generated = generate(optimized, _options);
+  log("magenta", "generator", time(), "✅ Result:", generated);
 
-  const formatted = await format(generated, _options)
-  log('white', 'formatter', time(), '✅ Result:', formatted)
+  const formatted = await format(generated, _options);
+  log("white", "formatter", time(), "✅ Result:", formatted);
 
-  return formatted
+  return formatted;
 }
 
 export class ValidationError extends Error {}

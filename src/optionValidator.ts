@@ -1,7 +1,9 @@
-import { Options } from './index.ts';
+import { Options } from "./index.ts";
 
-export function validateOptions({maxItems}: Partial<Options>): void {
+export function validateOptions({ maxItems }: Partial<Options>): void {
   if (maxItems !== undefined && maxItems < -1) {
-    throw RangeError(`Expected options.maxItems to be >= -1, but was given ${maxItems}.`)
+    throw RangeError(
+      `Expected options.maxItems to be >= -1, but was given ${maxItems}.`,
+    );
   }
 }
