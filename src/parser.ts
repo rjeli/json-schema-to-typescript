@@ -1,20 +1,13 @@
-import {JSONSchema4Type, JSONSchema4TypeName} from 'json-schema'
-import {findKey, includes, isPlainObject, map, memoize, omit} from 'lodash'
-import {format} from 'util'
-import {Options} from './'
-import {applySchemaTyping} from './applySchemaTyping'
-import type {AST, TInterface, TInterfaceParam, TIntersection, TNamedInterface, TTuple} from './types/AST'
-import {T_ANY, T_ANY_ADDITIONAL_PROPERTIES, T_UNKNOWN, T_UNKNOWN_ADDITIONAL_PROPERTIES} from './types/AST'
-import type {
-  EnumJSONSchema,
-  JSONSchemaWithDefinitions,
-  LinkedJSONSchema,
-  NormalizedJSONSchema,
-  SchemaSchema,
-  SchemaType,
-} from './types/JSONSchema'
-import {Intersection, Types, getRootSchema, isBoolean, isPrimitive} from './types/JSONSchema'
-import {generateName, log, maybeStripDefault} from './utils'
+import { JSONSchema4Type, JSONSchema4TypeName } from 'npm:json-schema';
+import { findKey, includes, isPlainObject, map, memoize, omit } from 'npm:lodash';
+import { format } from 'node:util';
+import { Options } from './index.ts';
+import { applySchemaTyping } from './applySchemaTyping.ts';
+import type { AST, TInterface, TInterfaceParam, TIntersection, TNamedInterface, TTuple } from './types/AST.ts';
+import { T_ANY, T_ANY_ADDITIONAL_PROPERTIES, T_UNKNOWN, T_UNKNOWN_ADDITIONAL_PROPERTIES } from './types/AST.ts';
+import type { EnumJSONSchema, JSONSchemaWithDefinitions, LinkedJSONSchema, NormalizedJSONSchema, SchemaSchema, SchemaType, } from './types/JSONSchema.ts';
+import { Intersection, Types, getRootSchema, isBoolean, isPrimitive } from './types/JSONSchema.ts';
+import { generateName, log, maybeStripDefault } from './utils.ts';
 
 export type Processed = Map<NormalizedJSONSchema, Map<SchemaType, AST>>
 

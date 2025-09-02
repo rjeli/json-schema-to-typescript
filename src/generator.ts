@@ -1,20 +1,7 @@
-import {memoize, omit} from 'lodash'
-import {DEFAULT_OPTIONS, Options} from './index'
-import {
-  AST,
-  ASTWithStandaloneName,
-  hasComment,
-  hasStandaloneName,
-  T_ANY,
-  TArray,
-  TEnum,
-  TInterface,
-  TIntersection,
-  TNamedInterface,
-  TUnion,
-  T_UNKNOWN,
-} from './types/AST'
-import {log, toSafeString} from './utils'
+import { memoize, omit } from 'npm:lodash';
+import { DEFAULT_OPTIONS, Options } from './index.ts';
+import { AST, ASTWithStandaloneName, hasComment, hasStandaloneName, T_ANY, TArray, TEnum, TInterface, TIntersection, TNamedInterface, TUnion, T_UNKNOWN, } from './types/AST.ts';
+import { log, toSafeString } from './utils.ts';
 
 export function generate(ast: AST, options = DEFAULT_OPTIONS): string {
   return (

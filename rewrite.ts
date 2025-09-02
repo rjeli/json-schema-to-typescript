@@ -8,30 +8,40 @@ const deps = proj.resolveSourceFileDependencies();
 console.log(deps.map((dep) => dep.getFilePath()));
 
 let num = 0;
+const NODE_BUILTINS = new Set([
+  "fs",
+  "path",
+  "util",
+]);
 
 for (const src of srcs) {
   src.transform((trav) => {
     const n = trav.visitChildren();
     num++;
 
-    // n.getSourceFile
-
     if (ts.isImportDeclaration(n)) {
       assert(ts.isStringLiteral(n.moduleSpecifier));
-      const spec = n.moduleSpecifier.text;
-
-      // ts.isStringLiteral
-      console.log(n.getSourceFile().fileName, spec);
-
-      let newSpec = spec;
-      if (spec === ".") {
-        newSpec = "./index.ts";
-      }
-
       return trav.factory.createImportDeclaration(
         n.modifiers,
         n.importClause,
-        trav.factory.createStringLiteral(newSpec, true),
+        trav.factory.createStringLiteral(
+          transformSpec(n.moduleSpecifier.text),
+          true,
+        ),
+        n.attributes,
+      );
+    }
+
+    if (ts.isExportDeclaration(n) && n.moduleSpecifier !== undefined) {
+      assert(ts.isStringLiteral(n.moduleSpecifier));
+      return trav.factory.createExportDeclaration(
+        n.modifiers,
+        n.isTypeOnly,
+        n.exportClause,
+        trav.factory.createStringLiteral(
+          transformSpec(n.moduleSpecifier.text),
+          true,
+        ),
         n.attributes,
       );
     }
@@ -43,6 +53,28 @@ for (const src of srcs) {
 
     return n;
   });
+
+  await src.save();
 }
 
 console.log({ num });
+
+function transformSpec(spec: string): string {
+  if (spec === "." || spec === "./") {
+    return "./index.ts";
+  }
+  if (spec.startsWith("./")) {
+    if (!spec.endsWith(".ts")) {
+      return spec + ".ts";
+    }
+  } else {
+    if (!(spec.startsWith("node:") || spec.startsWith("npm:"))) {
+      if (NODE_BUILTINS.has(spec)) {
+        return "node:" + spec;
+      } else {
+        return "npm:" + spec;
+      }
+    }
+  }
+  return spec;
+}

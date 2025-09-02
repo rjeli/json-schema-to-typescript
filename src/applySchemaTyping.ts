@@ -1,6 +1,6 @@
-import type {LinkedJSONSchema} from './types/JSONSchema'
-import {Intersection, Parent, Types} from './types/JSONSchema'
-import {typesOfSchema} from './typesOfSchema'
+import type { LinkedJSONSchema } from './types/JSONSchema.ts';
+import { Intersection, Parent, Types } from './types/JSONSchema.ts';
+import { typesOfSchema } from './typesOfSchema.ts';
 
 export function applySchemaTyping(schema: LinkedJSONSchema) {
   const types = typesOfSchema(schema)

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
-import minimist from 'minimist'
-import {readFileSync, writeFileSync, existsSync, lstatSync, readdirSync, mkdirSync} from 'fs'
-import {glob, isDynamicPattern} from 'tinyglobby'
-import {join, resolve, dirname} from 'path'
-import {compile, DEFAULT_OPTIONS, Options} from './index'
-import {pathTransform, error, parseFileAsJSONSchema, justName} from './utils'
+import minimist from 'npm:minimist';
+import { readFileSync, writeFileSync, existsSync, lstatSync, readdirSync, mkdirSync } from 'node:fs';
+import { glob, isDynamicPattern } from 'npm:tinyglobby';
+import { join, resolve, dirname } from 'node:path';
+import { compile, DEFAULT_OPTIONS, Options } from './index.ts';
+import { pathTransform, error, parseFileAsJSONSchema, justName } from './utils.ts';
 
 main(
   minimist(process.argv.slice(2), {

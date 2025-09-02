@@ -1,9 +1,9 @@
-import {JSONSchemaTypeName, LinkedJSONSchema, NormalizedJSONSchema, Parent} from './types/JSONSchema'
-import {appendToDescription, escapeBlockComment, isSchemaLike, justName, toSafeString, traverse} from './utils'
-import {Options} from './'
-import {applySchemaTyping} from './applySchemaTyping'
-import {DereferencedPaths} from './resolver'
-import {isDeepStrictEqual} from 'util'
+import { JSONSchemaTypeName, LinkedJSONSchema, NormalizedJSONSchema, Parent } from './types/JSONSchema.ts';
+import { appendToDescription, escapeBlockComment, isSchemaLike, justName, toSafeString, traverse } from './utils.ts';
+import { Options } from './index.ts';
+import { applySchemaTyping } from './applySchemaTyping.ts';
+import { DereferencedPaths } from './resolver.ts';
+import { isDeepStrictEqual } from 'node:util';
 
 type Rule = (
   schema: LinkedJSONSchema,

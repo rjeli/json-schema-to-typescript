@@ -1,23 +1,23 @@
-import {readFileSync} from 'fs'
-import {JSONSchema4} from 'json-schema'
-import {ParserOptions as $RefOptions} from '@apidevtools/json-schema-ref-parser'
-import {cloneDeep, endsWith, merge} from 'lodash'
-import {dirname} from 'path'
-import {Options as PrettierOptions} from 'prettier'
-import {format} from './formatter'
-import {generate} from './generator'
-import {normalize} from './normalizer'
-import {optimize} from './optimizer'
-import {parse} from './parser'
-import {dereference} from './resolver'
-import {error, stripExtension, Try, log, parseFileAsJSONSchema} from './utils'
-import {validate} from './validator'
-import {isDeepStrictEqual} from 'util'
-import {link} from './linker'
-import {validateOptions} from './optionValidator'
-import {JSONSchema as LinkedJSONSchema} from './types/JSONSchema'
+import { readFileSync } from 'node:fs';
+import { JSONSchema4 } from 'npm:json-schema';
+import { ParserOptions as $RefOptions } from 'npm:@apidevtools/json-schema-ref-parser';
+import { cloneDeep, endsWith, merge } from 'npm:lodash';
+import { dirname } from 'node:path';
+import { Options as PrettierOptions } from 'npm:prettier';
+import { format } from './formatter.ts';
+import { generate } from './generator.ts';
+import { normalize } from './normalizer.ts';
+import { optimize } from './optimizer.ts';
+import { parse } from './parser.ts';
+import { dereference } from './resolver.ts';
+import { error, stripExtension, Try, log, parseFileAsJSONSchema } from './utils.ts';
+import { validate } from './validator.ts';
+import { isDeepStrictEqual } from 'node:util';
+import { link } from './linker.ts';
+import { validateOptions } from './optionValidator.ts';
+import { JSONSchema as LinkedJSONSchema } from './types/JSONSchema.ts';
 
-export {EnumJSONSchema, JSONSchema, NamedEnumJSONSchema, CustomTypeJSONSchema} from './types/JSONSchema'
+export { EnumJSONSchema, JSONSchema, NamedEnumJSONSchema, CustomTypeJSONSchema } from './types/JSONSchema.ts';
 
 export interface Options {
   /**

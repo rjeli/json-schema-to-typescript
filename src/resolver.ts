@@ -1,6 +1,6 @@
-import {$RefParser, ParserOptions as $RefOptions} from '@apidevtools/json-schema-ref-parser'
-import {JSONSchema} from './types/JSONSchema'
-import {log} from './utils'
+import { $RefParser, ParserOptions as $RefOptions } from 'npm:@apidevtools/json-schema-ref-parser';
+import { JSONSchema } from './types/JSONSchema.ts';
+import { log } from './utils.ts';
 
 export type DereferencedPaths = WeakMap<JSONSchema, string>
 

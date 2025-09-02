@@ -1,5 +1,5 @@
-import {JSONSchema, LinkedJSONSchema} from './types/JSONSchema'
-import {traverse} from './utils'
+import { JSONSchema, LinkedJSONSchema } from './types/JSONSchema.ts';
+import { traverse } from './utils.ts';
 
 type Rule = (schema: JSONSchema) => boolean | void
 const rules = new Map<string, Rule>()

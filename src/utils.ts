@@ -1,9 +1,9 @@
-import {deburr, isPlainObject, trim, upperFirst} from 'lodash'
-import {basename, dirname, extname, normalize, sep, posix} from 'path'
-import {Intersection, JSONSchema, LinkedJSONSchema, NormalizedJSONSchema, Parent} from './types/JSONSchema'
-import {JSONSchema4} from 'json-schema'
-import yaml from 'js-yaml'
-import type {Format} from 'cli-color'
+import { deburr, isPlainObject, trim, upperFirst } from 'npm:lodash';
+import { basename, dirname, extname, normalize, sep, posix } from 'node:path';
+import { Intersection, JSONSchema, LinkedJSONSchema, NormalizedJSONSchema, Parent } from './types/JSONSchema.ts';
+import { JSONSchema4 } from 'npm:json-schema';
+import yaml from 'npm:js-yaml';
+import type { Format } from 'npm:cli-color';
 
 // TODO: pull out into a separate package
 export function Try<T>(fn: () => T, err: (e: Error) => any): T {
