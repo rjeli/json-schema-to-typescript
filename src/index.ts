@@ -23,7 +23,7 @@ import { link } from "./linker.ts";
 import { validateOptions } from "./optionValidator.ts";
 import { JSONSchema as LinkedJSONSchema } from "./types/JSONSchema.ts";
 
-export {
+export type {
   CustomTypeJSONSchema,
   EnumJSONSchema,
   JSONSchema,

@@ -1,0 +1,13 @@
+diff --git a/src/index.ts b/src/index.ts
+index 9280d6a..b5d7265 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -23,7 +23,7 @@ import { link } from "./linker.ts";
+ import { validateOptions } from "./optionValidator.ts";
+ import { JSONSchema as LinkedJSONSchema } from "./types/JSONSchema.ts";
+
+-export {
++export type {
+   CustomTypeJSONSchema,
+   EnumJSONSchema,
+   JSONSchema,
