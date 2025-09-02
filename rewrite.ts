@@ -60,6 +60,9 @@ for (const src of srcs) {
 console.log({ num });
 
 function transformSpec(spec: string): string {
+  if (spec === "json-schema") {
+    return "npm:@types/" + spec;
+  }
   if (spec === "." || spec === "./") {
     return "./index.ts";
   }

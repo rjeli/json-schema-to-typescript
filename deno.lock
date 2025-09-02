@@ -11,7 +11,7 @@
     "jsr:@ts-morph/common@0.27": "0.27.0",
     "jsr:@ts-morph/ts-morph@*": "26.0.0",
     "npm:@apidevtools/json-schema-ref-parser@^14.2.0": "14.2.0_@types+json-schema@7.0.15",
-    "npm:json-schema@0.4": "0.4.0",
+    "npm:@types/json-schema@^7.0.15": "7.0.15",
     "npm:lodash@^4.17.21": "4.17.21"
   },
   "jsr": {
@@ -76,9 +76,6 @@
       ],
       "bin": true
     },
-    "json-schema@0.4.0": {
-      "integrity": "sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA=="
-    },
     "lodash@4.17.21": {
       "integrity": "sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg=="
     }
@@ -87,7 +84,7 @@
     "dependencies": [
       "jsr:@std/assert@^1.0.14",
       "npm:@apidevtools/json-schema-ref-parser@^14.2.0",
-      "npm:json-schema@0.4",
+      "npm:@types/json-schema@^7.0.15",
       "npm:lodash@^4.17.21"
     ]
   }

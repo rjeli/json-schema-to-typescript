@@ -1,4 +1,4 @@
-import { JSONSchema4Type, JSONSchema4TypeName } from "npm:json-schema";
+import { JSONSchema4Type, JSONSchema4TypeName } from "npm:@types/json-schema";
 import {
   findKey,
   includes,

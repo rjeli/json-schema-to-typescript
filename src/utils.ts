@@ -7,7 +7,7 @@ import {
   NormalizedJSONSchema,
   Parent,
 } from "./types/JSONSchema.ts";
-import { JSONSchema4 } from "npm:json-schema";
+import { JSONSchema4 } from "npm:@types/json-schema";
 import yaml from "npm:js-yaml";
 import type { Format } from "npm:cli-color";
 

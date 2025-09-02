@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { JSONSchema4 } from "npm:json-schema";
+import { JSONSchema4 } from "npm:@types/json-schema";
 import { ParserOptions as $RefOptions } from "npm:@apidevtools/json-schema-ref-parser";
 import { cloneDeep, endsWith, merge } from "npm:lodash";
 import { dirname } from "node:path";

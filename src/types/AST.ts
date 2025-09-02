@@ -1,4 +1,4 @@
-import { JSONSchema4Type } from "npm:json-schema";
+import { JSONSchema4Type } from "npm:@types/json-schema";
 
 export type AST_TYPE = AST["type"];
 

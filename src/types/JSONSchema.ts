@@ -2,7 +2,7 @@ import {
   JSONSchema4,
   JSONSchema4Type,
   JSONSchema4TypeName,
-} from "npm:json-schema";
+} from "npm:@types/json-schema";
 import { isPlainObject, memoize } from "npm:lodash";
 
 export type SchemaType =
