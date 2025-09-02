@@ -189,7 +189,10 @@ function parseNonLiteral(
   usedNames: UsedNames,
 ): AST {
   const definitions = getDefinitionsMemoized(getRootSchema(schema as any)); // TODO
-  const keyNameFromDefinition = findKey(definitions, (_) => _ === schema);
+  const keyNameFromDefinition = findKey(
+    definitions,
+    (_: NormalizedJSONSchema) => _ === schema,
+  );
 
   switch (type) {
     case "ALL_OF":
@@ -590,7 +593,7 @@ function parseSchema(
 ): TInterfaceParam[] {
   let asts: TInterfaceParam[] = map(
     schema.properties,
-    (value, key: string) => ({
+    (value: NormalizedJSONSchema, key: string) => ({
       ast: parse(value, options, key, processed, usedNames),
       isPatternProperty: false,
       isRequired: includes(schema.required || [], key),
@@ -608,27 +611,30 @@ function parseSchema(
       Object.keys(schema.patternProperties).length === 1;
 
     asts = asts.concat(
-      map(schema.patternProperties, (value, key: string) => {
-        const ast = parse(value, options, key, processed, usedNames);
-        const comment =
-          `This interface was referenced by \`${parentSchemaName}\`'s JSON-Schema definition
+      map(
+        schema.patternProperties,
+        (value: NormalizedJSONSchema, key: string) => {
+          const ast = parse(value, options, key, processed, usedNames);
+          const comment =
+            `This interface was referenced by \`${parentSchemaName}\`'s JSON-Schema definition
 via the \`patternProperty\` "${key.replace("*/", "*\\/")}".`;
-        ast.comment = ast.comment ? `${ast.comment}\n\n${comment}` : comment;
-        return {
-          ast,
-          isPatternProperty: !singlePatternProperty,
-          isRequired: singlePatternProperty ||
-            includes(schema.required || [], key),
-          isUnreachableDefinition: false,
-          keyName: singlePatternProperty ? "[k: string]" : key,
-        };
-      }),
+          ast.comment = ast.comment ? `${ast.comment}\n\n${comment}` : comment;
+          return {
+            ast,
+            isPatternProperty: !singlePatternProperty,
+            isRequired: singlePatternProperty ||
+              includes(schema.required || [], key),
+            isUnreachableDefinition: false,
+            keyName: singlePatternProperty ? "[k: string]" : key,
+          };
+        },
+      ),
     );
   }
 
   if (options.unreachableDefinitions) {
     asts = asts.concat(
-      map(schema.$defs, (value, key: string) => {
+      map(schema.$defs, (value: NormalizedJSONSchema, key: string) => {
         const ast = parse(value, options, key, processed, usedNames);
         const comment =
           `This interface was referenced by \`${parentSchemaName}\`'s JSON-Schema
